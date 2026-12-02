@@ -11,14 +11,14 @@ const program = new Command();
 
 program
   .name("k6lab-agent")
-  .description("Official CLI local runner for K6 Lab load testing (Web Dashboard: https://k6lab.duckdns.org)")
+  .description("Official CLI local runner for K6 Lab load testing (Web Dashboard: https://saas-project-k6-lab-ipai.vercel.app)")
   .version(VERSION);
 
 program
   .command("login")
-  .description("Login with your K6 Lab agent token (get token at https://k6lab.duckdns.org)")
-  .argument("<token>", "Agent token from your K6 Lab dashboard (https://k6lab.duckdns.org)")
-  .option("-u, --url <url>", "Custom backend API server URL (default: https://k6lab.duckdns.org)")
+  .description("Login with your K6 Lab agent token (get token at https://saas-project-k6-lab-ipai.vercel.app)")
+  .argument("<token>", "Agent token from your K6 Lab dashboard (https://saas-project-k6-lab-ipai.vercel.app)")
+  .option("-u, --url <url>", "Custom backend API server URL (default: https://saas-project-k6-lab-ipai.vercel.app)")
   .action((token, options) => login(token, options));
 
 program

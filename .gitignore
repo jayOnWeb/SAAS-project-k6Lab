@@ -30,6 +30,7 @@ dist-ssr
 .env.test.local
 .env.production.local
 backend/.env
+.vercel
 
 # Temporary / Output Directories
 temp/
@@ -49,3 +50,4 @@ process_video*
 sample_frame*.png
 inspect_video.swift
 
+.env*

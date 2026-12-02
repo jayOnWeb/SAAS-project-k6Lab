@@ -4,7 +4,7 @@ import { VERSION } from "../utils/version.js";
 import { drawBanner, drawCard, logSuccess, logError, colors, symbols } from "../utils/ui.js";
 
 export async function login(token, options = {}) {
-  const rawUrl = options.url || process.env.K6LAB_API_URL || "https://k6lab.duckdns.org";
+  const rawUrl = options.url || process.env.K6LAB_API_URL || "https://saas-project-k6-lab-ipai.vercel.app";
   const apiUrl = rawUrl.trim().replace(/\/+$/, "");
 
   drawBanner(VERSION, "CONNECTING");
@@ -37,7 +37,7 @@ export async function login(token, options = {}) {
       [
         { label: "Agent Name", value: res.data.agent.name, color: colors.brightCyan },
         { label: "Agent ID", value: res.data.agent.id, color: colors.gray },
-        { label: "Dashboard", value: "https://k6lab.duckdns.org", color: colors.brightCyan },
+        { label: "Dashboard", value: "https://saas-project-k6-lab-ipai.vercel.app", color: colors.brightCyan },
         { label: "API Server", value: apiUrl, color: colors.brightWhite },
         "---",
         { label: "Next Step", value: "Run 'k6lab-agent start' to launch local runner", color: colors.brightYellow }
@@ -49,7 +49,7 @@ export async function login(token, options = {}) {
     console.log("");
     logError("Agent login failed.");
     logError("Reason: Invalid agent token or backend server is unreachable.");
-    console.log(`${colors.gray}Tip: Generate an agent token from your dashboard at ${colors.brightCyan}https://k6lab.duckdns.org${colors.reset}`);
+    console.log(`${colors.gray}Tip: Generate an agent token from your dashboard at ${colors.brightCyan}https://saas-project-k6-lab-ipai.vercel.app${colors.reset}`);
     if (err.response?.data?.error) {
       console.log(`${colors.gray}Details: ${err.response.data.error}${colors.reset}`);
     } else if (err.code === "ECONNREFUSED" || err.code === "ENOTFOUND") {

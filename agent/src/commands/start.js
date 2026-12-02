@@ -58,7 +58,7 @@ export async function start() {
     logInfo("Checking k6 engine installation...");
     const k6Version = await checkK6Installed();
 
-    let config = { agentName: "Local Agent", apiUrl: "https://k6lab.duckdns.org" };
+    let config = { agentName: "Local Agent", apiUrl: "https://saas-project-k6-lab-ipai.vercel.app" };
     try {
       config = await getConfig();
     } catch (e) {}
@@ -68,7 +68,7 @@ export async function start() {
       `${symbols.network} READY & WAITING FOR DASHBOARD JOBS`,
       [
         { label: "Agent Name", value: config.agentName, color: colors.brightCyan },
-        { label: "Dashboard", value: "https://k6lab.duckdns.org", color: colors.brightCyan },
+        { label: "Dashboard", value: "https://saas-project-k6-lab-ipai.vercel.app", color: colors.brightCyan },
         { label: "API Server", value: config.apiUrl, color: colors.brightWhite },
         { label: "Load Engine", value: k6Version, color: colors.brightGreen },
         { label: "Status", value: "LISTENING (POLLING 3s)", color: colors.green },
